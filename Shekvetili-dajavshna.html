@@ -123,11 +123,11 @@ fetch("https://script.google.com/macros/s/AKfycbzEYJgcJueIVOYDy5Iagv_p1OMxMd3Qw7
     return;
   }
 
-  const pricePerNight = 600;
+  const pricePerNight = 300;
   const [startDate, endDate] = dateRange.split(' to ');
   const nights = Math.max(1, Math.round((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24)));
   const totalPrice = pricePerNight * nights;
-  const discountedPrice = totalPrice * 0.3;
+  const discountedPrice = totalPrice * 0.2;
 
   // Remove old popup if it exists
   const oldPopup = document.getElementById('availability-popup');
