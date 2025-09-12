@@ -111,7 +111,13 @@ fetch("https://script.google.com/macros/s/AKfycbzEYJgcJueIVOYDy5Iagv_p1OMxMd3Qw7
     flatpickr("#dates", {
       mode: "range",
       dateFormat: "Y-m-d",
-      minDate: "2025-09-07"
+      minDate: "2025-09-15"
+
+      onClose: function(selectedDates, dateStr, instance) {
+      if (selectedDates.length < 2) {
+        alert("პირველი თარიღი არის მოსვლის დღე მეორე თარიღი სასტუმროდან გასვლის");
+        instance.clear(); // reset so they must pick again
+    }
     });
 
     function checkAvailability() {
